@@ -1,0 +1,7 @@
+# 继承并覆盖 default_config
+# 极端 Non-IID 场景
+noniid_beta: 0.1 
+
+# 可能需要更强的正则化
+beta: 1.0  # 增强防坍塌力度
+alpha: 1.0 # 增强本地纠偏力度

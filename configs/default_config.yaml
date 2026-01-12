@@ -1,0 +1,38 @@
+# 联邦学习基础配置
+n_clients: 5
+n_rounds: 20
+seed: 42
+device: "cuda"
+
+# 数据配置
+dataset: "cifar10"
+data_dir: "./data/cifar10"
+noniid_beta: 0.5  # Dirichlet 分布参数
+batch_size: 128
+num_workers: 4
+
+# 模型配置
+backbone: "resnet18" # resnet18 或 vgg9
+projection_dim: 128
+hidden_dim: 2048
+
+# 训练超参数
+server_lr: 0.032
+client_lr: 0.032
+server_epochs: 1
+local_epochs: 5
+ema_momentum: 0.99
+
+# 创新点权重
+beta: 0.5   # Innov 1: Relaxed Contrastive
+lam: 0.5    # Innov 2: Structural Distillation (lambda)
+alpha: 0.5  # Innov 3: Prototype Injection
+gamma: 1.0  # Baseline: MKD Distillation
+
+# 创新点细节参数
+n_prototypes: 10    # 原型数量
+warm_up_round: 5    # Innov 3 预热轮次
+relax_temp: 2.0     # Innov 1 温度
+struct_temp: 0.1    # Innov 2 温度
+inj_temp: 0.1       # Innov 3 温度
+mkd_temp: 0.1       # MKD 温度
